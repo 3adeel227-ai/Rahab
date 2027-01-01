@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إلى رحاب</title>
+<meta name="claude:search" content="جواب حب تفاعلي بالعربي على شكل ظرف بختم شمع، بيتفتح بكلمة سر وصفحاته بتتقلّب، وفيه أغنية لعمرو دياب.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a1426;--paper:#fff6f4;--ink:#3b1320;--seal:#c21f45;--soft:#e9a9b4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',sans-serif;font-weight:300;display:flex;align-items:center;justify-content:center;padding:16px}
+main{width:100%;max-width:420px}
+.paper{background:var(--paper);border-radius:6px;padding:30px 24px;min-height:460px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:8px solid var(--paper);outline:1px solid var(--soft);outline-offset:-9px}
+h1{font-family:'Aref Ruqaa',serif;color:var(--seal);font-size:2rem;margin:0 0 18px}
+p{font-size:1.08rem;line-height:2;margin:0 0 10px;white-space:pre-line}
+.seal{width:92px;height:92px;border-radius:50%;background:var(--seal);color:#fff;font-size:44px;display:grid;place-items:center;margin:0 auto 20px;border:5px double var(--soft)}
+input{font:inherit;width:100%;padding:12px;text-align:center;border:0;border-bottom:2px solid var(--seal);background:transparent;color:var(--ink)}
+button,a.btn{font:500 1rem 'Readex Pro',sans-serif;background:var(--seal);color:#fff;border:0;border-radius:99px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--paper)}
+nav button{background:var(--paper);color:var(--ink)}
+button:disabled{opacity:.3}
+[hidden]{display:none!important}
+.in{animation:o .45s ease}
+@keyframes o{from{opacity:0;transform:rotateY(-25deg)}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
+body{background:radial-gradient(circle at 50% 20%,#7d2440,var(--bg) 70%)}
+.paper{box-shadow:0 24px 50px #1d0610aa;background:repeating-linear-gradient(var(--paper) 0 35px,#f6dfe2 35px 36px)}
+.env{position:relative;width:220px;height:140px;margin:0 auto 34px;background:#d9798c;border-radius:6px}
+.flap{position:absolute;inset:0 0 45% 0;background:#c85f75;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:calc(50% - 36px);top:42px;width:72px;height:72px;font-size:34px}
+h1{font-size:2.3rem}
+.heart{position:fixed;bottom:-30px;color:var(--soft);pointer-events:none;animation:up 4s ease-in forwards}
+@keyframes up{to{transform:translateY(-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<form id="gate" class="paper">
+<div class="env"><div class="flap"></div><div class="seal">♥</div></div>
+<h1>إلى رحاب</h1>
+<input id="pw" type="password" placeholder="اكتبي كلمة السر" aria-label="كلمة السر" autocomplete="off">
+<p id="err" aria-live="polite"></p>
+<div><button>افتحي الجواب</button></div>
+</form>
+<div id="book" hidden>
+<div class="paper" id="page"></div>
+<nav><button id="prev">اللي فات</button><span id="num"></span><button id="next">اقلبي الصفحة</button></nav>
+</div>
+</main>
+<script>
+const P=[
+['بصي يا 7oba','كنت عاوز اقولك كام حاجه كده'],
+['من أول ما شوفتك','كنت عاوز اقولك انا مكنتش مقتنع ف الاول اني احب تاني لحد مشوفتك ، انا شوفت قدامي حاجه عمري م شوفت زيها في حياتي شوفت اجمل واحلا انسانه شافتها عيني حاجه كده فوق الخيال طيبه، حنينه، جميله\nجدعه،'],
+['عاوز اقولك','ربنا يخليكي ليا ياجمل حاجه في حياتي\nوربنا يخليا لبعض وميحرمنيش منك ابدا\nوداخلين 2027 سوا وان شاء الله طول العمر واحنا مع بعض'],
+['حجات حببتني فيكي','حبك ليا\nبحس وانتي معايا اني مالك الدنيا بالي فيها ومش عاوز حاجه من الدنيا دي غيرك انتي ♥️\nبحس اني مرتاج جدا وانتي معايا\nبحس بالامان والراحه في وجودك جمبي\nدايمه سنداني وواقفه جمبي في كل حاجه'],
+['وعد مني ليكي','اوعدك اني هفضل جمبك وعمري م هسيبك\nهكون سندك ف الدنيا\nهنفضل سوا طول العمر\nهبقا العوض ليكي عن حجات كتير\nهبقا بيت الامان والراحه الي انتي محتجاه'],
+['لو كنتي ناسية','ضحكتك بتعدّل يومي كله.\nوزعلك بيتعبني أكتر من أي حاجة.\nوكل ما أفتكر إنك في حياتي، بقول الحمد لله.'],
+['أحلامي معاكي','سنة جديدة نبدأها سوا،\nوصور كتير، وخروجات، وضحك من غير سبب،\nوبيت صغير مليان أمان، وإنتي أحلى حاجة فيه.'],
+['حاجات نفسي تعرفيها','لما بتكوني مبسوطة، أنا ببقى مبسوط من غير ما أعرف السبب.\nولما اليوم يبقى تقيل، كلمة منك بتخففه.\nإنتي مش بس حبيبتي، إنتي صاحبتي وأقرب حد ليا.'],
+['لو سألتيني بحبك قد إيه','قد كل مرة استنيت فيها رسالتك،\nوقد كل ضحكة ضحكتها معاكي،\nوقد كل يوم لسه جاي ونفسي أعيشه جنبك.'],
+['وإنتي معايا','وإنتي معايا الوقت بيعدي من غير ما أحس،\nوالدنيا بتبقى أهدى،\nوأي مكان بيبقى حلو عشان إنتي فيه.'],
+['لو زعلنا يوم','مش هسيبك تنامي زعلانة،\nوهسمعك للآخر،\nوهفتكر دايمًا إني كسبان طول ما إنتي جنبي.'],
+['أمنيتي في 2027','أشوفك مبسوطة،\nوأكون أنا سبب من أسباب فرحتك،\nونحقق أحلامنا واحد ورا التاني.'],
+['أغنية مني ليكي','اسمعيها وافتكريني\nعمرو دياب ـ باين حبيت',1],
+['وفي الآخر','يا 7oba، لو رجع بيا الزمن هختارك إنتي تاني.\nبحبك ♥️\nكل سنة وإنتي معايا.']];
+const $=id=>document.getElementById(id);let i=0;
+function show(){const[t,x,s]=P[i],g=$('page');
+g.innerHTML='<h1></h1><p></p>';g.children[0].textContent=t;g.children[1].textContent=x;
+if(s)g.insertAdjacentHTML('beforeend','<div><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z4KMUyXeXEk">شغّلي الأغنية ♫</a></div>');
+g.classList.remove('in');void g.offsetWidth;g.classList.add('in');
+$('num').textContent=(i+1)+' من '+P.length;$('prev').disabled=!i;$('next').disabled=i==P.length-1}
+function hearts(){for(let n=0;n<18;n++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';h.style.animationDelay=Math.random()+'s';document.body.append(h);setTimeout(()=>h.remove(),5500)}}
+$('gate').onsubmit=e=>{e.preventDefault();if($('pw').value.trim().toLowerCase()=='7oba'){$('gate').hidden=true;$('book').hidden=false;show();hearts()}else $('err').textContent='كلمة السر مش صح، جربي تاني'};
+$('prev').onclick=()=>{i--;show()};$('next').onclick=()=>{i++;show()};
+</script>
+</body>
+</html>
